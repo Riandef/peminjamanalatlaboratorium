@@ -8,6 +8,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 
 import java.sql.SQLException;
+import java.util.List;
+
 public class MahasiswaDao extends BaseDao<Mahasiswa> {
     @Override
     protected String namaTabel() {
@@ -36,7 +38,6 @@ public class MahasiswaDao extends BaseDao<Mahasiswa> {
         return m;
     }
 
-    /** Khas modul penumpang - tidak diangkat ke BaseDao (lihat Keputusan 3). */
     public Mahasiswa carinim(String nim) throws DataAccessException {
         String sql = "SELECT * FROM mahasiswa WHERE nim = ?";
         try (Connection c = Koneksi.buka();
@@ -48,5 +49,13 @@ public class MahasiswaDao extends BaseDao<Mahasiswa> {
         } catch (SQLException e) {
             throw new DataAccessException("gagal mencari mahasiswa", e);
         }
+    }
+
+    public List<Mahasiswa> cariNama(String nama) throws DataAccessException {
+        return cariDengan("nama", nama);
+    }
+
+    public List<Mahasiswa> carikelas(String kelas) throws DataAccessException {
+        return cariDengan("kelas", kelas);
     }
 }

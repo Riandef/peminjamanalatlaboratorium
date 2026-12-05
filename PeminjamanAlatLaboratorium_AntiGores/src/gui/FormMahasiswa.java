@@ -1,12 +1,14 @@
 package gui;
 import dao.MahasiswaDao;
 import exception.AppException;
+
 import model.Mahasiswa;
 
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.JLabel;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
@@ -22,7 +24,7 @@ public class FormMahasiswa extends BaseForm {
     private JTextField txtNama;
 
     private JTextField txtKelas;
-
+    private JTextField txtCariMahasiswa;
 
 
     private GenericTableModel<Mahasiswa> model;
@@ -37,13 +39,14 @@ public class FormMahasiswa extends BaseForm {
         txtnim = new JTextField();
         txtNama = new JTextField();
         txtKelas = new JTextField();
+        txtCariMahasiswa = new JTextField(14);
 
         String[] label = {"NIM", "Nama", "Kelas"};
         JComponent[] isian = {txtnim, txtNama, txtKelas};
         String[] kolom = {"NIM", "Nama", "Kelas"};
 
         model = new GenericTableModel<Mahasiswa>(kolom,
-                m-> new Object[]{m.getnim(), m.getNama(), m.getKelas()});
+                m -> new Object[]{m.getnim(), m.getNama(), m.getKelas()});
         tabel = new JTable(model);
         tabel.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         tabel.getSelectionModel().addListSelectionListener(e -> {
@@ -64,12 +67,33 @@ public class FormMahasiswa extends BaseForm {
         panelTombol.add(btnSimpan);
         panelTombol.add(btnUbah);
         panelTombol.add(btnHapus);
+
+        JButton btnCari = new JButton("Cari Nama");
+        JButton btnSemua = new JButton("Tampilkan semua");
+        btnCari.addActionListener(e -> cariNama());
+        btnSemua.addActionListener(e -> {
+            txtCariMahasiswa.setText("");
+            muatTabel();
+        });
+
+        JPanel panelCari = new JPanel();
+        panelCari.add(new JLabel("Nama:"));
+        panelCari.add(txtCariMahasiswa);
+        panelCari.add(btnCari);
+        panelCari.add(btnSemua);
+
         JPanel atas = new JPanel(new BorderLayout());
         atas.add(panelIsian("Isian Mahasiswa", label, isian), BorderLayout.CENTER);
         atas.add(panelTombol, BorderLayout.SOUTH);
         setLayout(new BorderLayout(8, 8));
         add(atas, BorderLayout.NORTH);
         add(new JScrollPane(tabel), BorderLayout.CENTER);
+
+        setLayout(new BorderLayout(8, 8));
+        add(atas, BorderLayout.NORTH);
+        add(new JScrollPane(tabel), BorderLayout.CENTER);
+        add(panelCari, BorderLayout.SOUTH);
+
     }
     private void muatTabel() {
         try {
@@ -143,6 +167,22 @@ public class FormMahasiswa extends BaseForm {
                 muatTabel();
             } else {
                 pesan("Tidak ada baris yang terhapus.");
+            }
+        } catch (AppException e) {
+            tampilkanKesalahan(e);
+        }
+    }
+    private void cariNama() {
+        String nama = txtCariMahasiswa.getText().trim();
+        if (nama.isEmpty()) {
+            muatTabel();
+            return;
+        }
+        try {
+            List<Mahasiswa> hasil = dao.cariNama(nama);
+            model.isiUlang(hasil);
+            if (hasil.isEmpty()) {
+                pesan("Tidak ada mahasiswa bernama " + nama + ".");
             }
         } catch (AppException e) {
             tampilkanKesalahan(e);
