@@ -3,9 +3,10 @@ package gui;
 import dao.AlatDao;
 import exception.AppException;
 import model.Alat;
-import db.Koneksi;
+
 import javax.swing.JButton;
 import javax.swing.JComponent;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -13,6 +14,7 @@ import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingUtilities;
 import java.awt.BorderLayout;
+import java.awt.FlowLayout;
 import java.util.List;
 
 public class FormAlat extends BaseForm {
@@ -24,12 +26,13 @@ public class FormAlat extends BaseForm {
     private JTextField txtNama;
     private JTextField txtJumlahTotal;
     private JTextField txtJumlahTersedia;
+    private JTextField txtCari;
     private GenericTableModel<Alat> model;
     private JTable tabel;
     private int kodeTerpilih;
 
     public FormAlat() {
-        super("Data Alat", 720, 440);
+        super("Data Alat", 720, 460);
         muatTabel();
     }
 
@@ -39,6 +42,7 @@ public class FormAlat extends BaseForm {
         txtNama = new JTextField();
         txtJumlahTotal = new JTextField();
         txtJumlahTersedia = new JTextField();
+        txtCari = new JTextField(18);
 
         String[] label = {"Kode", "Nama", "Jumlah Total", "Jumlah Tersedia"};
         JComponent[] isian = {txtKode, txtNama, txtJumlahTotal, txtJumlahTersedia};
@@ -61,11 +65,18 @@ public class FormAlat extends BaseForm {
         JButton btnSimpan = new JButton("Simpan");
         JButton btnUbah = new JButton("Ubah");
         JButton btnHapus = new JButton("Hapus");
+        JButton btnCari = new JButton("Cari");
+        JButton btnTampilkanSemua = new JButton("Tampilkan Semua");
 
         btnBaru.addActionListener(e -> kosongkan());
         btnSimpan.addActionListener(e -> simpan());
         btnUbah.addActionListener(e -> ubah());
         btnHapus.addActionListener(e -> hapus());
+        btnCari.addActionListener(e -> cari());
+        btnTampilkanSemua.addActionListener(e -> {
+            txtCari.setText("");
+            muatTabel();
+        });
 
         JPanel panelTombol = new JPanel();
         panelTombol.add(btnBaru);
@@ -73,13 +84,37 @@ public class FormAlat extends BaseForm {
         panelTombol.add(btnUbah);
         panelTombol.add(btnHapus);
 
+        JPanel panelCari = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        panelCari.add(new JLabel("Cari Nama:"));
+        panelCari.add(txtCari);
+        panelCari.add(btnCari);
+        panelCari.add(btnTampilkanSemua);
+
         JPanel atas = new JPanel(new BorderLayout());
-        atas.add(panelIsian("Isian Alat", label, isian), BorderLayout.CENTER);
-        atas.add(panelTombol, BorderLayout.SOUTH);
+        atas.add(panelIsian("Isian Alat", label, isian), BorderLayout.NORTH);
+        atas.add(panelTombol, BorderLayout.CENTER);
+        atas.add(panelCari, BorderLayout.SOUTH);
 
         setLayout(new BorderLayout(8, 8));
         add(atas, BorderLayout.NORTH);
         add(new JScrollPane(tabel), BorderLayout.CENTER);
+    }
+
+    private void cari() {
+        String kataKunci = txtCari.getText().trim();
+        if (kataKunci.isEmpty()) {
+            muatTabel();
+            return;
+        }
+        try {
+            List<Alat> hasil = dao.cariNama(kataKunci);
+            model.isiUlang(hasil);
+            if (hasil.isEmpty()) {
+                pesan("Data alat dengan nama \"" + kataKunci + "\" tidak ditemukan.");
+            }
+        } catch (AppException e) {
+            tampilkanKesalahan(e);
+        }
     }
 
     private void muatTabel() {

@@ -99,4 +99,21 @@ public class AlatDao extends BaseDao<Alat> {
             throw new DataAccessException("gagal mencari alat", e);
         }
     }
+
+    public List<Alat> cariNama(String kataKunci) throws DataAccessException {
+        String sql = "SELECT kode, nama, jumlah_total, jumlah_tersedia FROM alat WHERE nama LIKE ? ORDER BY nama";
+        List<Alat> hasil = new ArrayList<>();
+        try (Connection c = Koneksi.buka();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, "%" + kataKunci.trim() + "%");
+            try (ResultSet r = ps.executeQuery()) {
+                while (r.next()) {
+                    hasil.add(dariBaris(r));
+                }
+            }
+        } catch (SQLException e) {
+            throw new DataAccessException("gagal mencari alat berdasarkan nama", e);
+        }
+        return hasil;
+    }
 }
