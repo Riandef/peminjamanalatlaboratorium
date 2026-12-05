@@ -1,5 +1,5 @@
 package gui;
-
+import db.Koneksi;
 import javax.swing.*;
 import java.awt.*;
 
@@ -29,7 +29,7 @@ public class FormBeranda extends JFrame {
 
         // Sambungkan tombol teman timmu (buka komentar '//' jika file form mereka sudah digabung ke project)
         // btnAlat.addActionListener(e -> new FormAlat().setVisible(true));
-        // btnMahasiswa.addActionListener(e -> new FormMahasiswa().setVisible(true));
+         btnMahasiswa.addActionListener(e -> new FormMahasiswa().setVisible(true));
         // btnLab.addActionListener(e -> new FormLaboratorium().setVisible(true));
 
         // Tombol keluar menutup aplikasi utama

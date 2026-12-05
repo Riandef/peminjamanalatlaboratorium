@@ -1,9 +1,9 @@
-package GUI;
+package gui;
 
 import dao.AlatDao;
 import exception.AppException;
 import model.Alat;
-
+import db.Koneksi;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JPanel;

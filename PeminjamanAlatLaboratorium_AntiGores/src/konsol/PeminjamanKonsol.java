@@ -21,8 +21,8 @@ public class PeminjamanKonsol {
         try (Connection c = Koneksi.buka();
              PreparedStatement ps = c.prepareStatement(sql,
                      Statement.RETURN_GENERATED_KEYS)) {
-            ps.setString(1, p.getKode());
-            ps.setString(2, p.getNim());
+            ps.setInt(1, p.getKode());
+            ps.setString(2, p.getnim());
             ps.setString(3, p.getTanggalPinjam());
             ps.setString(4, p.getTanggalKembali());
             ps.executeUpdate();
@@ -68,8 +68,8 @@ public class PeminjamanKonsol {
     private Peminjaman dariBaris(ResultSet r) throws SQLException {
         Peminjaman p = new Peminjaman();
         p.setId(r.getInt("id"));
-        p.setKode(r.getString("Kode"));
-        p.setNim(r.getString("NIM"));
+        p.setKode(r.getInt(""));
+        p.setnim(r.getString("NIM"));
         p.setTanggalPinjam(r.getString("tanggal_pinjam"));
         p.setTanggalKembali(r.getString("tanggal_kembali"));
         return p;
@@ -80,8 +80,8 @@ public class PeminjamanKonsol {
         String sql = "UPDATE peminjaman SET Kode = ?, NIM = ?, tanggal_pinjam = ?, tanggal_kembali = ? WHERE id = ?";
         try (Connection c = Koneksi.buka();
              PreparedStatement ps = c.prepareStatement(sql)) {
-            ps.setString(1, p.getKode());
-            ps.setString(2, p.getNim());
+            ps.setInt(1, p.getKode());
+            ps.setString(2, p.getnim());
             ps.setString(3, p.getTanggalPinjam());
             ps.setString(4, p.getTanggalKembali());
             ps.setInt(5, p.getId());

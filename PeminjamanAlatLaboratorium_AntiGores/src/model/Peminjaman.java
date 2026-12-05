@@ -4,7 +4,7 @@ import exception.ValidationException;
 
 /** MODUL TRANSAKSI. Entitas peminjaman alat laboratorium. */
 public class Peminjaman extends BaseEntity {
-    private String kode;
+    private int kode;
     private String nim;
     private String tanggalPinjam;
     private String tanggalKembali;
@@ -12,18 +12,18 @@ public class Peminjaman extends BaseEntity {
     public Peminjaman() {
     }
 
-    public Peminjaman(String kode, String nim, String tanggalPinjam, String tanggalKembali) {
+    public Peminjaman(int kode, String nim, String tanggalPinjam, String tanggalKembali) {
         this.kode = kode;
         this.nim = nim;
         this.tanggalPinjam = tanggalPinjam;
         this.tanggalKembali = tanggalKembali;
     }
 
-    public String getKode() { return kode; }
-    public void setKode(String kode) { this.kode = kode; }
+    public int getKode() { return kode; }
+    public void setKode(int kode) { this.kode = kode; }
 
-    public String getNim() { return nim; }
-    public void setNim(String nim) { this.nim = nim; }
+    public String getnim() { return nim; }
+    public void setnim(String nim) { this.nim = nim; }
 
     public String getTanggalPinjam() { return tanggalPinjam; }
     public void setTanggalPinjam(String tanggalPinjam) { this.tanggalPinjam = tanggalPinjam; }
@@ -33,11 +33,11 @@ public class Peminjaman extends BaseEntity {
 
     @Override
     public void validasi() throws ValidationException {
-        if (kode == null || kode.trim().isEmpty()) {
-            throw new ValidationException("Kode Alat", "tidak boleh kosong");
+        if (kode <= 0) {
+            throw new ValidationException("Kode", "harus lebih besar dari 0");
         }
         if (nim == null || nim.trim().isEmpty()) {
-            throw new ValidationException("NIM", "tidak boleh kosong");
+            throw new ValidationException("nim", "tidak boleh kosong");
         }
         if (tanggalPinjam == null || tanggalPinjam.trim().isEmpty()) {
             throw new ValidationException("Tanggal Pinjam", "tidak boleh kosong");

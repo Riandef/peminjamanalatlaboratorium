@@ -3,7 +3,7 @@ import dao.MahasiswaDao;
 import exception.AppException;
 
 import model.Mahasiswa;
-
+import db.Koneksi;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JPanel;

@@ -38,7 +38,7 @@ public class PeminjamanDao extends BaseDao<Peminjaman> {
         Peminjaman p = new Peminjaman();
         p.setId(r.getInt("id"));
         p.setKode(r.getInt("kode"));
-        p.setNim(r.getString("nim"));
+        p.setnim(r.getString("nim"));
         p.setTanggalPinjam(r.getString("tanggal_pinjam"));
         p.setTanggalKembali(r.getString("tanggal_kembali"));
         return p;

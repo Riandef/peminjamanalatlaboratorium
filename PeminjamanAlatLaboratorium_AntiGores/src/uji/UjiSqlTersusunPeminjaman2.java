@@ -1,10 +1,10 @@
 package uji;
 
-import dao.Peminjaman2Dao;
+import dao.PeminjamanDao;
 
 public class UjiSqlTersusunPeminjaman2 {
     public static void main(String[] args) {
-        Peminjaman2Dao dao = new Peminjaman2Dao();
+        PeminjamanDao dao = new PeminjamanDao();
         System.out.println("INSERT :");
         System.out.println("  " + dao.lihatSqlInsert());
         System.out.println("UPDATE :");

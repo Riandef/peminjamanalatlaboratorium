@@ -53,9 +53,13 @@ public class MenuPeminjaman {
     private static void tambah() throws AppException {
         Peminjaman p = new Peminjaman();
         System.out.print("Kode            : ");
-        p.setKode(MASUK.nextLine().trim());
-        System.out.print("NIM             : ");
-        p.setNim(MASUK.nextLine().trim());
+        try {
+            p.setKode(Integer.parseInt(MASUK.nextLine().trim()));
+        } catch (NumberFormatException e) {
+            throw new exception.ValidationException("Kode", "harus berupa angka");
+        }
+        System.out.print("nim             : ");
+        p.setnim(MASUK.nextLine().trim());
         System.out.print("Tanggal Pinjam  : ");
         p.setTanggalPinjam(MASUK.nextLine().trim());
         System.out.print("Tanggal Kembali : ");

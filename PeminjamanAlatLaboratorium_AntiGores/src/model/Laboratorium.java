@@ -1,4 +1,4 @@
-package com.laboratorium.model;
+package model;
 
 public class Laboratorium {
     private String kode;

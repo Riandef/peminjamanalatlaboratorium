@@ -4,7 +4,7 @@ import dao.PeminjamanDao;
 import exception.AppException;
 import exception.ValidationException;
 import model.Peminjaman;
-
+import db.Koneksi;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
