@@ -28,6 +28,9 @@ public class FormBeranda extends JFrame {
         btnPeminjaman.addActionListener(e -> new FormPeminjaman().setVisible(true));
 
         // Sambungkan tombol teman timmu (buka komentar '//' jika file form mereka sudah digabung ke project)
+
+
+        //komentar yang bawah ni bi
         // btnAlat.addActionListener(e -> new FormAlat().setVisible(true));
          btnMahasiswa.addActionListener(e -> new FormMahasiswa().setVisible(true));
         // btnLab.addActionListener(e -> new FormLaboratorium().setVisible(true));
