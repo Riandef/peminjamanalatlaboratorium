@@ -31,7 +31,7 @@ public class FormBeranda extends JFrame {
 
 
         //komentar yang bawah ni bi
-        // btnAlat.addActionListener(e -> new FormAlat().setVisible(true));
+         btnAlat.addActionListener(e -> new FormAlat().setVisible(true));
          btnMahasiswa.addActionListener(e -> new FormMahasiswa().setVisible(true));
         // btnLab.addActionListener(e -> new FormLaboratorium().setVisible(true));
 
