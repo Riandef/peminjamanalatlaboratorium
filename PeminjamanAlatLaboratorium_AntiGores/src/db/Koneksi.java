@@ -12,7 +12,7 @@ import java.sql.SQLException;
  */
 public final class Koneksi {
 
-    private static final String URL = "jdbc:mysql://localhost:3306/sitiket"
+    private static final String URL = "jdbc:mysql://localhost:3306/db_peminjaman_lab"
             + "?useSSL=false&serverTimezone=Asia/Jakarta";
     private static final String PENGGUNA = "root";
     private static final String SANDI = "";
