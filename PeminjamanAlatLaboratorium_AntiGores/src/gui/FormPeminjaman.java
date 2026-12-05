@@ -1,11 +1,13 @@
 package gui;
 
-import dao.Peminjaman2Dao;
+import dao.PeminjamanDao;
 import exception.AppException;
-import model.Peminjaman2;
+import exception.ValidationException;
+import model.Peminjaman;
 
 import javax.swing.JButton;
 import javax.swing.JComponent;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -15,20 +17,21 @@ import javax.swing.SwingUtilities;
 import java.awt.BorderLayout;
 import java.util.List;
 
-public class FormPeminjaman2 extends BaseForm {
-    private final Peminjaman2Dao dao = new Peminjaman2Dao();
+public class FormPeminjaman extends BaseForm {
+    private final PeminjamanDao dao = new PeminjamanDao();
 
     // JANGAN diberi nilai awal di sini — harus di dalam susunKomponen().
     private JTextField txtKode;
-    private JTextField txtNim;
+    private JTextField txtnim;
     private JTextField txtTanggalPinjam;
     private JTextField txtTanggalKembali;
+    private JTextField txtCarinim;
 
-    private GenericTableModel<Peminjaman2> model;
+    private GenericTableModel<Peminjaman> model;
     private JTable tabel;
     private int idTerpilih;
 
-    public FormPeminjaman2() {
+    public FormPeminjaman() {
         super("Anti Gores — Data Peminjaman Alat", 720, 440);
         muatTabel();
     }
@@ -36,16 +39,17 @@ public class FormPeminjaman2 extends BaseForm {
     @Override
     protected void susunKomponen() {
         txtKode = new JTextField();
-        txtNim = new JTextField();
+        txtnim = new JTextField();
         txtTanggalPinjam = new JTextField();
         txtTanggalKembali = new JTextField();
+        txtCarinim = new JTextField(14);
 
-        String[] label = {"Kode", "NIM", "Tanggal Pinjam", "Tanggal Kembali"};
-        JComponent[] isian = {txtKode, txtNim, txtTanggalPinjam, txtTanggalKembali};
+        String[] label = {"Kode", "nim", "Tanggal Pinjam", "Tanggal Kembali"};
+        JComponent[] isian = {txtKode, txtnim, txtTanggalPinjam, txtTanggalKembali};
 
-        String[] kolom = {"Kode", "NIM", "Tanggal Pinjam", "Tanggal Kembali"};
-        model = new GenericTableModel<Peminjaman2>(kolom,
-                p -> new Object[]{p.getKode(), p.getNim(),
+        String[] kolom = {"Kode", "nim", "Tanggal Pinjam", "Tanggal Kembali"};
+        model = new GenericTableModel<Peminjaman>(kolom,
+                p -> new Object[]{p.getKode(), p.getnim(),
                         p.getTanggalPinjam(), p.getTanggalKembali()});
 
         tabel = new JTable(model);
@@ -72,6 +76,20 @@ public class FormPeminjaman2 extends BaseForm {
         panelTombol.add(btnUbah);
         panelTombol.add(btnHapus);
 
+        JButton btnCari = new JButton("Cari nim");
+        JButton btnSemua = new JButton("Tampilkan semua");
+        btnCari.addActionListener(e -> carinim());
+        btnSemua.addActionListener(e -> {
+            txtCarinim.setText("");
+            muatTabel();
+        });
+
+        JPanel panelCari = new JPanel();
+        panelCari.add(new JLabel("nim:"));
+        panelCari.add(txtCarinim);
+        panelCari.add(btnCari);
+        panelCari.add(btnSemua);
+
         JPanel atas = new JPanel(new BorderLayout());
         atas.add(panelIsian("Isian Peminjaman", label, isian), BorderLayout.CENTER);
         atas.add(panelTombol, BorderLayout.SOUTH);
@@ -79,11 +97,12 @@ public class FormPeminjaman2 extends BaseForm {
         setLayout(new BorderLayout(8, 8));
         add(atas, BorderLayout.NORTH);
         add(new JScrollPane(tabel), BorderLayout.CENTER);
+        add(panelCari, BorderLayout.SOUTH);
     }
 
     private void muatTabel() {
         try {
-            List<Peminjaman2> daftar = dao.ambilSemua();
+            List<Peminjaman> daftar = dao.ambilSemua();
             model.isiUlang(daftar);
         } catch (AppException e) {
             tampilkanKesalahan(e);
@@ -93,26 +112,33 @@ public class FormPeminjaman2 extends BaseForm {
     private void kosongkan() {
         idTerpilih = 0;
         txtKode.setText("");
-        txtNim.setText("");
+        txtnim.setText("");
         txtTanggalPinjam.setText("");
         txtTanggalKembali.setText("");
         tabel.clearSelection();
         txtKode.requestFocus();
     }
 
-    private void pilihBaris(Peminjaman2 p) {
+    private void pilihBaris(Peminjaman p) {
         idTerpilih = p.getId();
-        txtKode.setText(p.getKode());
-        txtNim.setText(p.getNim());
+        txtKode.setText(String.valueOf(p.getKode()));
+        txtnim.setText(p.getnim());
         txtTanggalPinjam.setText(p.getTanggalPinjam());
         txtTanggalKembali.setText(p.getTanggalKembali());
     }
 
-    /** Mengambil isian layar menjadi objek. Belum divalidasi di sini. */
-    private Peminjaman2 dariIsian() {
-        Peminjaman2 p = new Peminjaman2(
-                txtKode.getText(),
-                txtNim.getText(),
+    /** Mengambil isian layar menjadi objek serta menerjemahkan kode menjadi int. */
+    private Peminjaman dariIsian() throws ValidationException {
+        int kodeAngka;
+        try {
+            kodeAngka = Integer.parseInt(txtKode.getText().trim());
+        } catch (NumberFormatException e) {
+            throw new ValidationException("kode", "harus berupa angka");
+        }
+
+        Peminjaman p = new Peminjaman(
+                kodeAngka,
+                txtnim.getText(),
                 txtTanggalPinjam.getText(),
                 txtTanggalKembali.getText()
         );
@@ -122,7 +148,7 @@ public class FormPeminjaman2 extends BaseForm {
 
     private void simpan() {
         try {
-            Peminjaman2 p = dariIsian();
+            Peminjaman p = dariIsian();
             p.setId(0);
             dao.simpan(p);
             pesan("Tersimpan dengan id " + p.getId() + ".");
@@ -171,11 +197,28 @@ public class FormPeminjaman2 extends BaseForm {
         }
     }
 
+    private void carinim() {
+        String nim = txtCarinim.getText().trim();
+        if (nim.isEmpty()) {
+            muatTabel();
+            return;
+        }
+        try {
+            List<Peminjaman> hasil = dao.carinim(nim);
+            model.isiUlang(hasil);
+            if (hasil.isEmpty()) {
+                pesan("Tidak ada peminjaman dengan nim " + nim + ".");
+            }
+        } catch (AppException e) {
+            tampilkanKesalahan(e);
+        }
+    }
+
     public static void main(String[] args) {
         SwingUtilities.invokeLater(new Runnable() {
             @Override
             public void run() {
-                new FormPeminjaman2().setVisible(true);
+                new FormPeminjaman().setVisible(true);
             }
         });
     }
