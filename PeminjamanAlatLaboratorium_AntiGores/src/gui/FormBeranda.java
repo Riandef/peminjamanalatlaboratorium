@@ -27,16 +27,6 @@ public class FormBeranda extends JFrame {
         btnAlat.addActionListener(e -> new FormAlat().setVisible(true));
         btnMahasiswa.addActionListener(e -> new FormMahasiswa().setVisible(true));
         btnPeminjaman.addActionListener(e -> new FormPeminjaman().setVisible(true));
-<<<<<<< Updated upstream
-
-        // Sambungkan tombol teman timmu (buka komentar '//' jika file form mereka sudah digabung ke project)
-
-
-        //komentar yang bawah ni bi
-         btnAlat.addActionListener(e -> new FormAlat().setVisible(true));
-         btnMahasiswa.addActionListener(e -> new FormMahasiswa().setVisible(true));
-=======
->>>>>>> Stashed changes
         // btnLab.addActionListener(e -> new FormLaboratorium().setVisible(true));
 
         btnKeluar.addActionListener(e -> System.exit(0));
