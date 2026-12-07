@@ -44,7 +44,6 @@ public class PeminjamanDao extends BaseDao<Peminjaman> {
         return p;
     }
 
-    /** Method pencarian khas modul Peminjaman. */
     public Peminjaman cariKode(int kode) throws DataAccessException {
         List<Peminjaman> hasil = cariDengan("kode", kode);
         return hasil.isEmpty() ? null : hasil.get(0);

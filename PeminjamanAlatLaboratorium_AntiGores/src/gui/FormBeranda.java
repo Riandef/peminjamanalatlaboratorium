@@ -24,8 +24,10 @@ public class FormBeranda extends JFrame {
         JButton btnPeminjaman = new JButton("Menu Peminjaman");
         JButton btnKeluar = new JButton("Keluar");
 
-        // Sambungkan tombol modulmu ke FormPeminjaman
+        btnAlat.addActionListener(e -> new FormAlat().setVisible(true));
+        btnMahasiswa.addActionListener(e -> new FormMahasiswa().setVisible(true));
         btnPeminjaman.addActionListener(e -> new FormPeminjaman().setVisible(true));
+<<<<<<< Updated upstream
 
         // Sambungkan tombol teman timmu (buka komentar '//' jika file form mereka sudah digabung ke project)
 
@@ -33,9 +35,10 @@ public class FormBeranda extends JFrame {
         //komentar yang bawah ni bi
          btnAlat.addActionListener(e -> new FormAlat().setVisible(true));
          btnMahasiswa.addActionListener(e -> new FormMahasiswa().setVisible(true));
+=======
+>>>>>>> Stashed changes
         // btnLab.addActionListener(e -> new FormLaboratorium().setVisible(true));
 
-        // Tombol keluar menutup aplikasi utama
         btnKeluar.addActionListener(e -> System.exit(0));
 
         JPanel panelTombol = new JPanel(new GridLayout(5, 1, 8, 8));
