@@ -2,7 +2,7 @@ package dao;
 
 import db.Koneksi;
 import exception.DataAccessException;
-import exception.ValidationException;
+import exception.AppException;
 import model.BaseEntity;
 
 import java.sql.Connection;
@@ -29,7 +29,7 @@ public abstract class BaseDao<T extends BaseEntity> {
 
     // ---------- alur yang sama untuk semua tabel ----------
 
-    public void simpan(T objek) throws ValidationException, DataAccessException {
+    public void simpan(T objek) throws AppException {
         objek.validasi();
         try (Connection c = Koneksi.buka();
              PreparedStatement ps = c.prepareStatement(sqlInsert(),
@@ -46,7 +46,7 @@ public abstract class BaseDao<T extends BaseEntity> {
         }
     }
 
-    public boolean ubah(T objek) throws ValidationException, DataAccessException {
+    public boolean ubah(T objek) throws AppException {
         objek.validasi();
         try (Connection c = Koneksi.buka();
              PreparedStatement ps = c.prepareStatement(sqlUpdate())) {

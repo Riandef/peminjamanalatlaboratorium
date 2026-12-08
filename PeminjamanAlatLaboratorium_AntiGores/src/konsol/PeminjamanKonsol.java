@@ -1,5 +1,5 @@
 package konsol;
-
+import model.StatusPeminjaman;
 import db.Koneksi;
 import exception.DataAccessException;
 import exception.ValidationException;
@@ -66,13 +66,14 @@ public class PeminjamanKonsol {
 
     /** Satu baris ResultSet menjadi satu objek Peminjaman. */
     private Peminjaman dariBaris(ResultSet r) throws SQLException {
-        Peminjaman p = new Peminjaman();
-        p.setId(r.getInt("id"));
-        p.setKode(r.getInt(""));
-        p.setnim(r.getString("NIM"));
-        p.setTanggalPinjam(r.getString("tanggal_pinjam"));
-        p.setTanggalKembali(r.getString("tanggal_kembali"));
-        return p;
+        return new Peminjaman(
+                r.getInt("id"),
+                r.getInt("kode"),
+                r.getString("NIM"),
+                r.getString("tanggal_pinjam"),
+                r.getString("tanggal_kembali"),
+                StatusPeminjaman.valueOf(r.getString("status"))
+        );
     }
 
     public boolean ubah(Peminjaman p) throws ValidationException, DataAccessException {

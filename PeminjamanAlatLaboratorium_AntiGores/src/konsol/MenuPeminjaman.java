@@ -51,20 +51,22 @@ public class MenuPeminjaman {
     }
 
     private static void tambah() throws AppException {
-        Peminjaman p = new Peminjaman();
         System.out.print("Kode            : ");
+        int kode;
         try {
-            p.setKode(Integer.parseInt(MASUK.nextLine().trim()));
+            kode = Integer.parseInt(MASUK.nextLine().trim());
         } catch (NumberFormatException e) {
             throw new exception.ValidationException("Kode", "harus berupa angka");
         }
         System.out.print("nim             : ");
-        p.setnim(MASUK.nextLine().trim());
+        String nim = MASUK.nextLine().trim();
         System.out.print("Tanggal Pinjam  : ");
-        p.setTanggalPinjam(MASUK.nextLine().trim());
+        String tanggalPinjam = MASUK.nextLine().trim();
         System.out.print("Tanggal Kembali : ");
         String tglKembali = MASUK.nextLine().trim();
-        p.setTanggalKembali(tglKembali.isEmpty() ? null : tglKembali);
+        String tanggalKembali = tglKembali.isEmpty() ? null : tglKembali;
+
+        Peminjaman p = new Peminjaman(kode, nim, tanggalPinjam, tanggalKembali);
         DATA.simpan(p);
         System.out.println("Tersimpan dengan id " + p.getId() + ".");
     }
@@ -95,16 +97,22 @@ public class MenuPeminjaman {
             return;
         }
         System.out.print("Tanggal Pinjam baru [" + p.getTanggalPinjam() + "]: ");
-        String tanggalPinjam = MASUK.nextLine().trim();
-        if (!tanggalPinjam.isEmpty()) {
-            p.setTanggalPinjam(tanggalPinjam);
-        }
+        String inputPinjam = MASUK.nextLine().trim();
+        String tanggalPinjam = inputPinjam.isEmpty() ? p.getTanggalPinjam() : inputPinjam;
+
         System.out.print("Tanggal Kembali baru [" + p.getTanggalKembali() + "]: ");
-        String tanggalKembali = MASUK.nextLine().trim();
-        if (!tanggalKembali.isEmpty()) {
-            p.setTanggalKembali(tanggalKembali);
-        }
-        System.out.println(DATA.ubah(p) ? "Satu baris diubah." : "Tidak ada baris yang berubah.");
+        String inputKembali = MASUK.nextLine().trim();
+        String tanggalKembali = inputKembali.isEmpty() ? p.getTanggalKembali() : inputKembali;
+
+        Peminjaman ubahan = new Peminjaman(
+                p.getId(),
+                p.getKode(),
+                p.getnim(),
+                tanggalPinjam,
+                tanggalKembali,
+                p.getStatus()
+        );
+        System.out.println(DATA.ubah(ubahan) ? "Satu baris diubah." : "Tidak ada baris yang berubah.");
     }
 
     private static void hapus() throws AppException {
