@@ -57,5 +57,8 @@ public class MahasiswaDao extends BaseDao<Mahasiswa> {
 
     public List<Mahasiswa> carikelas(String kelas) throws DataAccessException {
         return cariDengan("kelas", kelas);
+
+
     }
+
 }

@@ -133,7 +133,7 @@ public class FormMahasiswa extends BaseForm {
             kosongkan();
             muatTabel();
         } catch (AppException e) {
-            tampilkanKesalahan(e);
+            pesan("NIM sudah terdaftar! Satu NIM hanya bisa dimiliki oleh 1 orang.");
         }
     }
     private void ubah() {
