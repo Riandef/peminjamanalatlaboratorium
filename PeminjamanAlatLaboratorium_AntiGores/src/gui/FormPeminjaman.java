@@ -188,6 +188,22 @@ public class FormPeminjaman extends BaseForm {
         }
     }
 
+    private void tambahStokAlat(int kode) throws AppException {
+        String sql = "UPDATE alat SET jumlah_tersedia = jumlah_tersedia + 1 "
+                + "WHERE kode = ? AND jumlah_tersedia < jumlah_total";
+        try (Connection conn = Koneksi.buka();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, kode);
+            int terupdate = ps.executeUpdate();
+            if (terupdate == 0) {
+                throw new DataAccessException(
+                        "stok alat dengan kode " + kode + " gagal dikembalikan", null);
+            }
+        } catch (SQLException e) {
+            throw new DataAccessException("gagal mengembalikan stok alat", e);
+        }
+    }
+
     private void simpan() {
         try {
             Peminjaman p = dariIsian();
@@ -221,16 +237,19 @@ public class FormPeminjaman extends BaseForm {
     }
 
     private void hapus() {
-        if (idTerpilih == 0) {
+        int baris = tabel.getSelectedRow();
+        if (idTerpilih == 0 || baris < 0) {
             pesan("Pilih dulu satu baris di tabel.");
             return;
         }
+        Peminjaman terpilih = model.baris(baris);
         if (!konfirmasi("Hapus peminjaman dengan id " + idTerpilih + "?")) {
             return;
         }
         try {
             if (dao.hapus(idTerpilih)) {
-                pesan("Satu baris dihapus.");
+                tambahStokAlat(terpilih.getKode());
+                pesan("Satu baris dihapus dan stok alat dikembalikan.");
                 kosongkan();
                 muatTabel();
             } else {
