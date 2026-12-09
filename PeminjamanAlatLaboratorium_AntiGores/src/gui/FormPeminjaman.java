@@ -1,10 +1,13 @@
 package gui;
 
 import dao.PeminjamanDao;
+import db.Koneksi;
 import exception.AppException;
+import exception.DataAccessException;
+import exception.KuotaHabisException;
 import exception.ValidationException;
 import model.Peminjaman;
-import db.Koneksi;
+
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
@@ -15,6 +18,10 @@ import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingUtilities;
 import java.awt.BorderLayout;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.List;
 
 public class FormPeminjaman extends BaseForm {
@@ -146,11 +153,48 @@ public class FormPeminjaman extends BaseForm {
         return p;
     }
 
+    private void cekStokAlat(int kode) throws AppException {
+        String sql = "SELECT jumlah_total, jumlah_tersedia FROM alat WHERE kode = ?";
+        try (Connection conn = Koneksi.buka();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, kode);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {
+                    throw new ValidationException("kode", "tidak ditemukan di data alat");
+                }
+                int jumlahTotal = rs.getInt("jumlah_total");
+                int jumlahTersedia = rs.getInt("jumlah_tersedia");
+                if (jumlahTersedia <= 0) {
+                    throw new KuotaHabisException(String.valueOf(kode), jumlahTotal);
+                }
+            }
+        } catch (SQLException e) {
+            throw new DataAccessException("gagal mengecek stok alat", e);
+        }
+    }
+
+    private void kurangiStokAlat(int kode) throws AppException {
+        String sql = "UPDATE alat SET jumlah_tersedia = jumlah_tersedia - 1 "
+                + "WHERE kode = ? AND jumlah_tersedia > 0";
+        try (Connection conn = Koneksi.buka();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, kode);
+            int terupdate = ps.executeUpdate();
+            if (terupdate == 0) {
+                throw new DataAccessException("stok alat dengan kode " + kode + " gagal dikurangi", null);
+            }
+        } catch (SQLException e) {
+            throw new DataAccessException("gagal mengurangi stok alat", e);
+        }
+    }
+
     private void simpan() {
         try {
             Peminjaman p = dariIsian();
             p.setId(0);
+            cekStokAlat(p.getKode());
             dao.simpan(p);
+            kurangiStokAlat(p.getKode());
             pesan("Tersimpan dengan id " + p.getId() + ".");
             kosongkan();
             muatTabel();
