@@ -10,3 +10,15 @@ Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'id' in 'where claus
 	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:968)
 	at dao.BaseDao.cariId(BaseDao.java:93)
 	... 2 more
+2026-12-13 15:50:28 WARNING DataAccessException: gagal mencari data alat
+exception.DataAccessException: gagal mencari data alat
+	at dao.BaseDao.cariId(BaseDao.java:97)
+	at uji.UjiSkenarioGagal.ujiPenolakanBasisData(UjiSkenarioGagal.java:117)
+	at uji.UjiSkenarioGagal.main(UjiSkenarioGagal.java:31)
+Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'id' in 'where clause'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:912)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:968)
+	at dao.BaseDao.cariId(BaseDao.java:93)
+	... 2 more
