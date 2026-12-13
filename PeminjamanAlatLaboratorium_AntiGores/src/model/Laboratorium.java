@@ -1,29 +1,61 @@
 package model;
 
 public class Laboratorium {
-    private String kode;
-    private String nama;
+    private int id;
+    private String kodeLaboratorium;
+    private String namaLaboratorium;
     private String lokasi;
+    private int kapasitas;
+    private String fasilitas;
 
-    public Laboratorium() {}
-
-    public Laboratorium(String kode, String nama, String lokasi) {
-        this.kode = kode;
-        this.nama = nama;
-        this.lokasi = lokasi;
+    public Laboratorium() {
     }
 
-    public String getKode() { return kode; }
-    public void setKode(String kode) { this.kode = kode; }
+    public Laboratorium(String kodeLaboratorium, String namaLaboratorium,
+                        String lokasi, int kapasitas, String fasilitas) {
+        this(0, kodeLaboratorium, namaLaboratorium, lokasi, kapasitas, fasilitas);
+    }
 
-    public String getNama() { return nama; }
-    public void setNama(String nama) { this.nama = nama; }
+    public Laboratorium(int id, String kodeLaboratorium, String namaLaboratorium,
+                        String lokasi, int kapasitas, String fasilitas) {
+        this.id = id;
+        this.kodeLaboratorium = kodeLaboratorium;
+        this.namaLaboratorium = namaLaboratorium;
+        this.lokasi = lokasi;
+        this.kapasitas = kapasitas;
+        this.fasilitas = fasilitas;
+    }
 
+    public void validasi() {
+        if (kodeLaboratorium == null || kodeLaboratorium.trim().isEmpty()) {
+            throw new IllegalArgumentException("Kode laboratorium wajib diisi.");
+        }
+        if (namaLaboratorium == null || namaLaboratorium.trim().isEmpty()) {
+            throw new IllegalArgumentException("Nama laboratorium wajib diisi.");
+        }
+        if (lokasi == null || lokasi.trim().isEmpty()) {
+            throw new IllegalArgumentException("Lokasi wajib diisi.");
+        }
+        if (kapasitas <= 0) {
+            throw new IllegalArgumentException("Kapasitas harus lebih dari 0.");
+        }
+    }
+
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+    public String getKodeLaboratorium() { return kodeLaboratorium; }
+    public void setKodeLaboratorium(String kodeLaboratorium) { this.kodeLaboratorium = kodeLaboratorium; }
+    public String getNamaLaboratorium() { return namaLaboratorium; }
+    public void setNamaLaboratorium(String namaLaboratorium) { this.namaLaboratorium = namaLaboratorium; }
     public String getLokasi() { return lokasi; }
     public void setLokasi(String lokasi) { this.lokasi = lokasi; }
+    public int getKapasitas() { return kapasitas; }
+    public void setKapasitas(int kapasitas) { this.kapasitas = kapasitas; }
+    public String getFasilitas() { return fasilitas; }
+    public void setFasilitas(String fasilitas) { this.fasilitas = fasilitas; }
 
     @Override
     public String toString() {
-        return kode + " - " + nama;
+        return namaLaboratorium + " (" + kodeLaboratorium + ")";
     }
 }
