@@ -10,6 +10,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
+import util.Catatan;
 
 /** Induk seluruh form. Pemilik: Koordinator Antarmuka. */
 public abstract class BaseForm extends JFrame {
@@ -47,12 +48,19 @@ public abstract class BaseForm extends JFrame {
         panel.add(kolomIsian, BorderLayout.CENTER);
         return panel;
     }
-
-    /** Satu-satunya cara menampilkan kesalahan. */
+//
+//    /** Satu-satunya cara menampilkan kesalahan. */
+//    protected void tampilkanKesalahan(AppException e) {
+//        JOptionPane.showMessageDialog(this, e.pesanPengguna(),
+//                "Kesalahan", JOptionPane.ERROR_MESSAGE);
+//    }
+    /** Satu-satunya cara menampilkan kesalahan, dan sekaligus mencatatnya. */
     protected void tampilkanKesalahan(AppException e) {
+        Catatan.kesalahan(e);
         JOptionPane.showMessageDialog(this, e.pesanPengguna(),
                 "Kesalahan", JOptionPane.ERROR_MESSAGE);
     }
+
 
     protected boolean konfirmasi(String pertanyaan) {
         return JOptionPane.showConfirmDialog(this, pertanyaan, "Konfirmasi",

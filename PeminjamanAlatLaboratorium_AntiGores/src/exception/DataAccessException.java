@@ -1,14 +1,27 @@
+//package exception;
+//
+///** Kegagalan saat berhubungan dengan basis data. */
+//public class DataAccessException extends AppException {
+//
+//    public DataAccessException(String pesan, Throwable penyebab) {
+//        super(pesan, penyebab);
+//    }
+//
+//    @Override
+//    public String pesanPengguna() {
+//        return "Gagal menghubungi basis data. Hubungi petugas. (" + getMessage() + ")";
+//    }
+//}
+
 package exception;
-
-/** Kegagalan saat berhubungan dengan basis data. */
+/** Operasi basis data gagal, padahal basis datanya dapat dihubungi. */
 public class DataAccessException extends AppException {
-
     public DataAccessException(String pesan, Throwable penyebab) {
         super(pesan, penyebab);
     }
-
     @Override
     public String pesanPengguna() {
-        return "Gagal menghubungi basis data. Hubungi petugas. (" + getMessage() + ")";
+        return "Operasi basis data gagal (" + getMessage()
+                + "). Kejadian ini sudah dicatat; hubungi petugas.";
     }
 }

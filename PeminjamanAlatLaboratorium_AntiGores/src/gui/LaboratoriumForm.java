@@ -223,8 +223,8 @@ public class LaboratoriumForm extends BaseForm {
                 txtFasilitas.getText().trim()
         );
 
-        lab.validasi();
-        return lab;
+//        lab.validasi();
+//        return lab;
     }
 
     private void simpan() {
