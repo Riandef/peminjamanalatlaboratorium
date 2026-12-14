@@ -19,6 +19,10 @@ import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.util.List;
 
+/**
+ * Form pengelolaan data laboratorium.
+ * Menggunakan BaseForm sebagai induk.
+ */
 public class LaboratoriumForm extends BaseForm {
 
     private final LaboratoriumDAO dao = new LaboratoriumDAO();
@@ -41,35 +45,50 @@ public class LaboratoriumForm extends BaseForm {
         muatTabel();
     }
 
+    /**
+     * Menyusun seluruh komponen form.
+     */
     @Override
-    protected void susunKomponen() {
+    public void susunKomponen() {
 
-        txtId = new JTextField();
-        txtKode = new JTextField();
-        txtNama = new JTextField();
-        txtLokasi = new JTextField();
-        txtKapasitas = new JTextField();
-        txtFasilitas = new JTextField();
+        txtId = new JTextField(15);
+        txtKode = new JTextField(15);
+        txtNama = new JTextField(15);
+        txtLokasi = new JTextField(15);
+        txtKapasitas = new JTextField(15);
+        txtFasilitas = new JTextField(15);
         txtCari = new JTextField(18);
 
         txtId.setEditable(false);
 
         String[] label = {
-                "ID", "Kode", "Nama Laboratorium",
-                "Lokasi", "Kapasitas", "Fasilitas"
+                "ID",
+                "Kode Laboratorium",
+                "Nama Laboratorium",
+                "Lokasi",
+                "Kapasitas",
+                "Fasilitas"
         };
 
         JComponent[] isian = {
-                txtId, txtKode, txtNama,
-                txtLokasi, txtKapasitas, txtFasilitas
+                txtId,
+                txtKode,
+                txtNama,
+                txtLokasi,
+                txtKapasitas,
+                txtFasilitas
         };
 
         String[] kolom = {
-                "ID", "Kode", "Nama Laboratorium",
-                "Lokasi", "Kapasitas", "Fasilitas"
+                "ID",
+                "Kode",
+                "Nama Laboratorium",
+                "Lokasi",
+                "Kapasitas",
+                "Fasilitas"
         };
 
-        model = new GenericTableModel<Laboratorium>(
+        model = new GenericTableModel<>(
                 kolom,
                 lab -> new Object[]{
                         lab.getId(),
@@ -88,12 +107,17 @@ public class LaboratoriumForm extends BaseForm {
         );
 
         tabel.getSelectionModel().addListSelectionListener(e -> {
+
             if (!e.getValueIsAdjusting()
                     && tabel.getSelectedRow() >= 0) {
-                pilihBaris(model.baris(tabel.getSelectedRow()));
+
+                pilihBaris(
+                        model.baris(tabel.getSelectedRow())
+                );
             }
         });
 
+        // Tombol
         JButton btnBaru = new JButton("Baru");
         JButton btnSimpan = new JButton("Simpan");
         JButton btnUbah = new JButton("Ubah");
@@ -112,22 +136,26 @@ public class LaboratoriumForm extends BaseForm {
             muatTabel();
         });
 
-        JPanel panelTombol = new JPanel();
+        // Panel tombol
+        JPanel panelTombol = new JPanel(new FlowLayout(FlowLayout.LEFT));
 
         panelTombol.add(btnBaru);
         panelTombol.add(btnSimpan);
         panelTombol.add(btnUbah);
         panelTombol.add(btnHapus);
 
-        JPanel panelCari =
-                new JPanel(new FlowLayout(FlowLayout.LEFT));
+        // Panel pencarian
+        JPanel panelCari = new JPanel(
+                new FlowLayout(FlowLayout.LEFT)
+        );
 
         panelCari.add(new JLabel("Cari Laboratorium:"));
         panelCari.add(txtCari);
         panelCari.add(btnCari);
         panelCari.add(btnSemua);
 
-        JPanel atas = new JPanel(new BorderLayout());
+        // Panel atas
+        JPanel atas = new JPanel(new BorderLayout(8, 8));
 
         atas.add(
                 panelIsian("Isian Laboratorium", label, isian),
@@ -137,13 +165,18 @@ public class LaboratoriumForm extends BaseForm {
         atas.add(panelTombol, BorderLayout.CENTER);
         atas.add(panelCari, BorderLayout.SOUTH);
 
+        // Layout utama
         setLayout(new BorderLayout(8, 8));
 
         add(atas, BorderLayout.NORTH);
         add(new JScrollPane(tabel), BorderLayout.CENTER);
     }
 
+    /**
+     * Menampilkan data laboratorium berdasarkan pencarian.
+     */
     private void cari() {
+
         String kataKunci = txtCari.getText().trim();
 
         if (kataKunci.isEmpty()) {
@@ -153,6 +186,7 @@ public class LaboratoriumForm extends BaseForm {
 
         try {
             List<Laboratorium> hasil = dao.cari(kataKunci);
+
             model.isiUlang(hasil);
 
             if (hasil.isEmpty()) {
@@ -164,9 +198,14 @@ public class LaboratoriumForm extends BaseForm {
         }
     }
 
+    /**
+     * Memuat seluruh data laboratorium.
+     */
     private void muatTabel() {
+
         try {
             List<Laboratorium> daftar = dao.ambilSemua();
+
             model.isiUlang(daftar);
 
         } catch (AppException e) {
@@ -174,7 +213,11 @@ public class LaboratoriumForm extends BaseForm {
         }
     }
 
+    /**
+     * Mengosongkan seluruh isian.
+     */
     private void kosongkan() {
+
         idTerpilih = 0;
 
         txtId.setText("");
@@ -185,33 +228,57 @@ public class LaboratoriumForm extends BaseForm {
         txtFasilitas.setText("");
 
         tabel.clearSelection();
+
         txtKode.requestFocus();
     }
 
+    /**
+     * Mengambil data dari baris tabel yang dipilih.
+     */
     private void pilihBaris(Laboratorium lab) {
+
         idTerpilih = lab.getId();
 
         txtId.setText(String.valueOf(lab.getId()));
         txtKode.setText(lab.getKodeLaboratorium());
         txtNama.setText(lab.getNamaLaboratorium());
         txtLokasi.setText(lab.getLokasi());
-        txtKapasitas.setText(String.valueOf(lab.getKapasitas()));
+
+        txtKapasitas.setText(
+                String.valueOf(lab.getKapasitas())
+        );
+
         txtFasilitas.setText(lab.getFasilitas());
     }
 
+    /**
+     * Mengubah teks menjadi angka.
+     */
     private int parseAngka(String teks, String namaField) {
+
         try {
             return Integer.parseInt(teks.trim());
 
         } catch (NumberFormatException ex) {
-            pesan("Isian " + namaField + " harus berupa angka bulat.");
+
+            pesan(
+                    "Isian " + namaField
+                            + " harus berupa angka bulat."
+            );
+
             throw ex;
         }
     }
 
-    private Laboratorium dariIsian() {
+    /**
+     * Membuat objek Laboratorium dari isian form.
+     */
+
+    private Laboratorium dariIsian() throws AppException {
+
         int kapasitas = parseAngka(
-                txtKapasitas.getText(), "Kapasitas"
+                txtKapasitas.getText(),
+                "Kapasitas"
         );
 
         Laboratorium lab = new Laboratorium(
@@ -224,16 +291,23 @@ public class LaboratoriumForm extends BaseForm {
         );
 
         lab.validasi();
+
         return lab;
     }
 
+
+    /**
+     * Menyimpan data laboratorium.
+     */
     private void simpan() {
+
         try {
             Laboratorium lab = dariIsian();
 
             dao.simpan(lab);
 
             pesan("Data laboratorium berhasil disimpan.");
+
             kosongkan();
             muatTabel();
 
@@ -245,7 +319,11 @@ public class LaboratoriumForm extends BaseForm {
         }
     }
 
+    /**
+     * Mengubah data laboratorium.
+     */
     private void ubah() {
+
         if (idTerpilih == 0) {
             pesan("Pilih dulu satu baris di tabel.");
             return;
@@ -255,9 +333,12 @@ public class LaboratoriumForm extends BaseForm {
             Laboratorium lab = dariIsian();
 
             if (dao.ubah(lab)) {
+
                 pesan("Data laboratorium berhasil diubah.");
+
                 kosongkan();
                 muatTabel();
+
             } else {
                 pesan("Tidak ada data yang berubah.");
             }
@@ -270,22 +351,31 @@ public class LaboratoriumForm extends BaseForm {
         }
     }
 
+    /**
+     * Menghapus data laboratorium.
+     */
     private void hapus() {
+
         if (idTerpilih == 0) {
             pesan("Pilih dulu satu baris di tabel.");
             return;
         }
 
         if (!konfirmasi(
-                "Hapus laboratorium dengan ID " + idTerpilih + "?")) {
+                "Hapus laboratorium dengan ID "
+                        + idTerpilih + "?")) {
+
             return;
         }
 
         try {
             if (dao.hapus(idTerpilih)) {
+
                 pesan("Data laboratorium berhasil dihapus.");
+
                 kosongkan();
                 muatTabel();
+
             } else {
                 pesan("Tidak ada data yang terhapus.");
             }
@@ -295,7 +385,11 @@ public class LaboratoriumForm extends BaseForm {
         }
     }
 
+    /**
+     * Menjalankan form.
+     */
     public static void main(String[] args) {
+
         SwingUtilities.invokeLater(() -> {
             new LaboratoriumForm().setVisible(true);
         });
