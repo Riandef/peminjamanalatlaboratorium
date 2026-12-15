@@ -18,9 +18,11 @@ public class KonsolLaboratorium {
     }
 
     private void jalankan() {
+
         boolean berjalan = true;
 
         while (berjalan) {
+
             System.out.println("\n=== MENU DATA LABORATORIUM ===");
             System.out.println("1. Tampilkan semua");
             System.out.println("2. Cari data");
@@ -73,6 +75,7 @@ public class KonsolLaboratorium {
         System.out.println("Program selesai.");
     }
 
+    // Menambahkan data laboratorium
     private void tambah() throws AppException {
 
         Laboratorium lab = bacaForm(0);
@@ -83,6 +86,7 @@ public class KonsolLaboratorium {
         System.out.println("ID Laboratorium: " + lab.getId());
     }
 
+    // Mengubah data laboratorium
     private void ubah() throws AppException {
 
         System.out.print("ID yang akan diubah: ");
@@ -104,6 +108,7 @@ public class KonsolLaboratorium {
         );
     }
 
+    // Menghapus data laboratorium
     private void hapus() throws AppException {
 
         System.out.print("ID yang akan dihapus: ");
@@ -116,6 +121,7 @@ public class KonsolLaboratorium {
         );
     }
 
+    // Membaca input data laboratorium
     private Laboratorium bacaForm(int id) {
 
         System.out.print("Kode laboratorium: ");
@@ -127,22 +133,15 @@ public class KonsolLaboratorium {
         System.out.print("Lokasi: ");
         String lokasi = input.nextLine();
 
-        System.out.print("Kapasitas: ");
-        int kapasitas = Integer.parseInt(input.nextLine());
-
-        System.out.print("Fasilitas: ");
-        String fasilitas = input.nextLine();
-
         return new Laboratorium(
                 id,
                 kode,
                 nama,
-                lokasi,
-                kapasitas,
-                fasilitas
+                lokasi
         );
     }
 
+    // Menampilkan daftar laboratorium
     private void tampilkan(List<Laboratorium> daftar) {
 
         if (daftar.isEmpty()) {
@@ -153,7 +152,7 @@ public class KonsolLaboratorium {
         System.out.println("\n=== DAFTAR DATA LABORATORIUM ===");
 
         System.out.println(
-                "ID | KODE | NAMA | LOKASI | KAPASITAS | FASILITAS"
+                "ID | KODE | NAMA LABORATORIUM | LOKASI"
         );
 
         for (Laboratorium lab : daftar) {
@@ -162,9 +161,7 @@ public class KonsolLaboratorium {
                     lab.getId() + " | "
                             + lab.getKodeLaboratorium() + " | "
                             + lab.getNamaLaboratorium() + " | "
-                            + lab.getLokasi() + " | "
-                            + lab.getKapasitas() + " | "
-                            + lab.getFasilitas()
+                            + lab.getLokasi()
             );
         }
     }
