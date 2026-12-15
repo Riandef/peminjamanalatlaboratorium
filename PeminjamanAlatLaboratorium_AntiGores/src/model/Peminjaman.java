@@ -55,10 +55,10 @@ public class Peminjaman extends BaseEntity {
     @Override
     public void validasi() throws ValidationException {
         if (kode <= 0) {
-            throw new ValidationException("alat", "belum dipilih");
+            throw new ValidationException("alat", "belum diisi");
         }
         if (nim == null || nim.trim().isEmpty()) {
-            throw new ValidationException("mahasiswa", "belum dipilih");
+            throw new ValidationException("mahasiswa", "belum diisi");
         }
         if (tanggalPinjam == null || tanggalPinjam.trim().isEmpty()) {
             throw new ValidationException("tanggal pinjam", "tidak boleh kosong");
