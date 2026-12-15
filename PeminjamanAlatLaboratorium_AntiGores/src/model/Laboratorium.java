@@ -8,38 +8,31 @@ public class Laboratorium extends BaseEntity {
     private String kodeLaboratorium;
     private String namaLaboratorium;
     private String lokasi;
-    private int kapasitas;
-    private String fasilitas;
 
     // Constructor kosong
     public Laboratorium() {
     }
 
     // Constructor tanpa ID
-    public Laboratorium(String kodeLaboratorium,
-                        String namaLaboratorium,
-                        String lokasi,
-                        int kapasitas,
-                        String fasilitas) {
+    public Laboratorium(
+            String kodeLaboratorium,
+            String namaLaboratorium,
+            String lokasi) {
 
-        this(0, kodeLaboratorium, namaLaboratorium,
-                lokasi, kapasitas, fasilitas);
+        this(0, kodeLaboratorium, namaLaboratorium, lokasi);
     }
 
     // Constructor dengan ID
-    public Laboratorium(int id,
-                        String kodeLaboratorium,
-                        String namaLaboratorium,
-                        String lokasi,
-                        int kapasitas,
-                        String fasilitas) {
+    public Laboratorium(
+            int id,
+            String kodeLaboratorium,
+            String namaLaboratorium,
+            String lokasi) {
 
         setId(id);
         this.kodeLaboratorium = kodeLaboratorium;
         this.namaLaboratorium = namaLaboratorium;
         this.lokasi = lokasi;
-        this.kapasitas = kapasitas;
-        this.fasilitas = fasilitas;
     }
 
     // Validasi data laboratorium
@@ -69,14 +62,6 @@ public class Laboratorium extends BaseEntity {
             throw new ValidationException(
                     "Lokasi",
                     "Lokasi wajib diisi."
-            );
-        }
-
-        if (kapasitas <= 0) {
-
-            throw new ValidationException(
-                    "Kapasitas",
-                    "Kapasitas harus lebih dari 0."
             );
         }
     }
@@ -110,22 +95,6 @@ public class Laboratorium extends BaseEntity {
 
     public void setLokasi(String lokasi) {
         this.lokasi = lokasi;
-    }
-
-    public int getKapasitas() {
-        return kapasitas;
-    }
-
-    public void setKapasitas(int kapasitas) {
-        this.kapasitas = kapasitas;
-    }
-
-    public String getFasilitas() {
-        return fasilitas;
-    }
-
-    public void setFasilitas(String fasilitas) {
-        this.fasilitas = fasilitas;
     }
 
     // toString

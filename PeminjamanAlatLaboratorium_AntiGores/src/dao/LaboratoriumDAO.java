@@ -25,9 +25,7 @@ public class LaboratoriumDAO extends BaseDao<Laboratorium> {
         return new String[]{
                 "kode_laboratorium",
                 "nama_laboratorium",
-                "lokasi",
-                "kapasitas",
-                "fasilitas"
+                "lokasi"
         };
     }
 
@@ -40,8 +38,6 @@ public class LaboratoriumDAO extends BaseDao<Laboratorium> {
         ps.setString(1, lab.getKodeLaboratorium());
         ps.setString(2, lab.getNamaLaboratorium());
         ps.setString(3, lab.getLokasi());
-        ps.setInt(4, lab.getKapasitas());
-        ps.setString(5, lab.getFasilitas());
     }
 
     @Override
@@ -52,9 +48,7 @@ public class LaboratoriumDAO extends BaseDao<Laboratorium> {
                 r.getInt("id"),
                 r.getString("kode_laboratorium"),
                 r.getString("nama_laboratorium"),
-                r.getString("lokasi"),
-                r.getInt("kapasitas"),
-                r.getString("fasilitas")
+                r.getString("lokasi")
         );
     }
 
@@ -64,7 +58,7 @@ public class LaboratoriumDAO extends BaseDao<Laboratorium> {
             throws DataAccessException {
 
         String sql = "SELECT id, kode_laboratorium, "
-                + "nama_laboratorium, lokasi, kapasitas, fasilitas "
+                + "nama_laboratorium, lokasi "
                 + "FROM laboratorium "
                 + "ORDER BY nama_laboratorium";
 
@@ -97,16 +91,14 @@ public class LaboratoriumDAO extends BaseDao<Laboratorium> {
         String sql = "UPDATE laboratorium SET "
                 + "kode_laboratorium = ?, "
                 + "nama_laboratorium = ?, "
-                + "lokasi = ?, "
-                + "kapasitas = ?, "
-                + "fasilitas = ? "
+                + "lokasi = ? "
                 + "WHERE id = ?";
 
         try (Connection c = Koneksi.buka();
              PreparedStatement ps = c.prepareStatement(sql)) {
 
             isiParameter(ps, lab);
-            ps.setInt(6, lab.getId());
+            ps.setInt(4, lab.getId());
 
             return ps.executeUpdate() == 1;
 
@@ -144,7 +136,7 @@ public class LaboratoriumDAO extends BaseDao<Laboratorium> {
             throws DataAccessException {
 
         String sql = "SELECT id, kode_laboratorium, "
-                + "nama_laboratorium, lokasi, kapasitas, fasilitas "
+                + "nama_laboratorium, lokasi "
                 + "FROM laboratorium WHERE id = ?";
 
         try (Connection c = Koneksi.buka();
@@ -172,7 +164,7 @@ public class LaboratoriumDAO extends BaseDao<Laboratorium> {
             throws DataAccessException {
 
         String sql = "SELECT id, kode_laboratorium, "
-                + "nama_laboratorium, lokasi, kapasitas, fasilitas "
+                + "nama_laboratorium, lokasi "
                 + "FROM laboratorium "
                 + "WHERE kode_laboratorium LIKE ? "
                 + "OR nama_laboratorium LIKE ? "
@@ -180,6 +172,7 @@ public class LaboratoriumDAO extends BaseDao<Laboratorium> {
                 + "ORDER BY nama_laboratorium";
 
         List<Laboratorium> hasil = new ArrayList<>();
+
         String keyword = "%" + kataKunci.trim() + "%";
 
         try (Connection c = Koneksi.buka();
