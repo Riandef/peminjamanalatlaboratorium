@@ -154,3 +154,4 @@ Caused by: java.sql.SQLException: Column 'status' not found.
 	... 29 more
 2026-12-15 15:36:39 INFO db_peminjaman_lab.properties tidak ada; dipakai pengaturan bawaan
 2026-12-15 15:37:05 INFO db_peminjaman_lab.properties tidak ada; dipakai pengaturan bawaan
+2026-12-15 15:39:36 INFO db_peminjaman_lab.properties tidak ada; dipakai pengaturan bawaan
