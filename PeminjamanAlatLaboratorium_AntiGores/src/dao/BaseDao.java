@@ -4,7 +4,6 @@ import db.Koneksi;
 import exception.DataAccessException;
 import exception.AppException;
 import model.BaseEntity;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
