@@ -1,0 +1,9 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="peminjamanalatlaboratoriumDao:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/peminjamanalatlaboratoriumDao_jar</output-path>
+    <root id="archive" name="peminjamanalatlaboratoriumDao.jar">
+      <element id="module-output" name="peminjamanalatlaboratoriumDao" />
+      <element id="extracted-dir" path="$PROJECT_DIR$/PeminjamanAlatLaboratorium_AntiGores/lib/mysql-connector-j-8.2.0.jar" path-in-jar="/" />
+    </root>
+  </artifact>
+</component>
