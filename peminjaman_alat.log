@@ -60,3 +60,4 @@ exception.BatasPinjamException: Fauzan Azima sudah mencapai batas maksimal pemin
 	at uji.UjiSkenarioGagal.pinjam(UjiSkenarioGagal.java:139)
 	at uji.UjiSkenarioGagal.ujiPenolakanBasisData(UjiSkenarioGagal.java:109)
 	at uji.UjiSkenarioGagal.main(UjiSkenarioGagal.java:31)
+2026-12-15 17:46:38 INFO db_peminjaman_lab.properties tidak ada; dipakai pengaturan bawaan
