@@ -27,7 +27,7 @@ public class FormBeranda extends JFrame {
         btnAlat.addActionListener(e -> new FormAlat().setVisible(true));
         btnMahasiswa.addActionListener(e -> new FormMahasiswa().setVisible(true));
         btnPeminjaman.addActionListener(e -> new FormPeminjaman().setVisible(true));
-        // btnLab.addActionListener(e -> new FormLaboratorium().setVisible(true));
+        btnLab.addActionListener(e -> new LaboratoriumForm().setVisible(true));
 
         btnKeluar.addActionListener(e -> System.exit(0));
 
