@@ -256,3 +256,6 @@ Caused by: java.sql.SQLIntegrityConstraintViolationException: Duplicate entry '6
 	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdate(ClientPreparedStatement.java:988)
 	at dao.BaseDao.simpan(BaseDao.java:37)
 	... 28 more
+2026-12-16 10:42:02 INFO db_peminjaman_lab.properties tidak ada; dipakai pengaturan bawaan
+2026-12-16 10:43:00 INFO db_peminjaman_lab.properties tidak ada; dipakai pengaturan bawaan
+2026-12-16 10:43:16 INFO db_peminjaman_lab.properties tidak ada; dipakai pengaturan bawaan
